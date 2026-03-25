@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Lembretes da Mary 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red-deep: #c0192c;
+  --red-mid: #e8294a;
+  --red-light: #ff6b81;
+  --pink: #ffb3c1;
+  --pink-soft: #fff0f3;
+  --cream: #fff8f9;
+  --petal: #ffd6e0;
+  --gold: #e8b4b8;
+  --dark: #3d0010;
+  --shadow: rgba(192,25,44,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Floral Background ── */
+.bg-pattern {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(255,107,129,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 80%, rgba(192,25,44,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,179,193,0.08) 0%, transparent 70%);
+}
+
+.flower-deco {
+  position: fixed; z-index: 0; pointer-events: none; opacity: 0.13; font-size: 2rem;
+  animation: floatFlower 6s ease-in-out infinite alternate;
+}
+.flower-deco:nth-child(1)  { top: 3%;  left: 2%;  font-size: 2.5rem; animation-delay: 0s; }
+.flower-deco:nth-child(2)  { top: 8%;  right: 4%; font-size: 1.8rem; animation-delay: 1s; }
+.flower-deco:nth-child(3)  { top: 25%; left: 1%;  font-size: 3rem;   animation-delay: 2s; }
+.flower-deco:nth-child(4)  { top: 40%; right: 2%; font-size: 1.5rem; animation-delay: 0.5s; }
+.flower-deco:nth-child(5)  { top: 60%; left: 3%;  font-size: 2rem;   animation-delay: 1.5s; }
+.flower-deco:nth-child(6)  { top: 75%; right: 1%; font-size: 2.5rem; animation-delay: 2.5s; }
+.flower-deco:nth-child(7)  { bottom: 5%; left: 5%; font-size: 1.8rem; animation-delay: 3s; }
+.flower-deco:nth-child(8)  { bottom: 10%; right: 3%; font-size: 2rem; animation-delay: 0.8s; }
+.flower-deco:nth-child(9)  { top: 50%; left: 48%; font-size: 1.2rem; animation-delay: 1.2s; }
+.flower-deco:nth-child(10) { top: 18%; left: 45%; font-size: 2.2rem; animation-delay: 2.2s; }
+
+@keyframes floatFlower {
+  from { transform: translateY(0) rotate(-5deg); }
+  to   { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* ── Header ── */
+.header {
+  position: relative; z-index: 10;
+  background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-mid) 60%, var(--red-light) 100%);
+  padding: 22px 20px 18px;
+  text-align: center;
+  box-shadow: 0 4px 20px var(--shadow);
+  border-bottom: 3px solid var(--pink);
+}
+.header::before {
+  content: '🌹🌸🌹🌸🌹🌸🌹';
+  display: block; font-size: 1rem; opacity: 0.6; margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+.header h1 {
+  font-family: 'Pacifico', cursive;
+  color: #fff;
+  font-size: 2rem;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+}
+.header h1 span { color: var(--petal); }
+.header::after {
+  content: '💕 tudo aqui é só pra você 💕';
+  display: block; font-size: 0.72rem; color: var(--petal); margin-top: 5px;
+  letter-spacing: 1px; opacity: 0.9;
+}
+
+/* ── FAB Actions ── */
+.fab-wrap {
+  position: fixed; bottom: 24px; right: 20px; z-index: 100;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+}
+.fab-main {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--red-deep), var(--red-mid));
+  border: none; color: #fff; font-size: 1.6rem;
+  box-shadow: 0 6px 20px var(--shadow);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform .2s, box-shadow .2s;
+}
+.fab-main:active { transform: scale(0.92); }
+.fab-sub-wrap {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  overflow: hidden; max-height: 0; transition: max-height .35s ease;
+}
+.fab-sub-wrap.open { max-height: 300px; }
+.fab-sub {
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: none; cursor: pointer;
+}
+.fab-sub-btn {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--red-light);
+  font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px var(--shadow); transition: transform .2s;
+}
+.fab-sub-btn:active { transform: scale(0.9); }
+.fab-sub-label {
+  background: var(--dark); color: #fff; font-size: 0.75rem;
+  padding: 4px 10px; border-radius: 20px; white-space: nowrap;
+  font-family: 'Quicksand', sans-serif; font-weight: 700;
+}
+
+/* ── Main Content ── */
+.main { position: relative; z-index: 5; padding: 14px 14px 120px; }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex; gap: 6px; margin-bottom: 14px;
+  overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0; padding: 8px 16px; border-radius: 20px;
+  border: 2px solid var(--red-light); background: #fff;
+  font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.82rem;
+  color: var(--red-mid); cursor: pointer; transition: all .2s;
+  white-space: nowrap;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--red-deep), var(--red-mid));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 3px 10px var(--shadow);
+}
+
+/* ── Grid ── */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.items-grid.list-view { grid-template-columns: 1fr; }
+
+/* ── Card ── */
+.card {
+  border-radius: 18px; padding: 14px 13px 12px;
+  position: relative; overflow: hidden; min-height: 110px;
+  box-shadow: 0 4px 16px var(--shadow);
+  display: flex; flex-direction: column;
+  transition: transform .2s, box-shadow .2s;
+  animation: cardPop .3s cubic-bezier(.34,1.56,.64,1) both;
+  word-break: break-word;
+}
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(0.85) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.card.pinned {
+  grid-column: 1 / -1;
+  border: 2.5px solid var(--red-mid);
+}
+.pin-badge {
+  position: absolute; top: 8px; right: 8px;
+  font-size: 1rem; opacity: 0.8;
+}
+.card-type-badge {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; opacity: 0.65; margin-bottom: 4px;
+}
+.card-title {
+  font-size: 0.95rem; font-weight: 700; margin-bottom: 5px;
+  line-height: 1.3;
+}
+.card-content {
+  font-size: 0.82rem; flex: 1; opacity: 0.85; line-height: 1.5;
+}
+.card-date {
+  font-size: 0.68rem; opacity: 0.55; margin-top: 8px;
+}
+.card-reminder-time {
+  font-size: 0.75rem; font-weight: 700; margin-top: 6px;
+  display: flex; align-items: center; gap: 4px;
+}
+.card-actions {
+  display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+}
+.card-action-btn {
+  font-size: 0.7rem; padding: 4px 10px; border-radius: 20px;
+  border: 1.5px solid; background: transparent; cursor: pointer;
+  font-family: 'Quicksand', sans-serif; font-weight: 700;
+  transition: all .15s;
+}
+.card-cover-img {
+  width: 100%; height: 80px; object-fit: cover;
+  border-radius: 10px; margin-bottom: 8px;
+}
+
+/* ── Folder Card ── */
+.folder-card {
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 4px 16px var(--shadow);
+  animation: cardPop .3s cubic-bezier(.34,1.56,.64,1) both;
+  cursor: pointer; transition: transform .2s;
+}
+.folder-card:active { transform: scale(0.97); }
+.folder-cover {
+  height: 90px; display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; background: linear-gradient(135deg, var(--red-light), var(--pink));
+  position: relative; overflow: hidden;
+}
+.folder-cover img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.folder-cover-emoji { position: relative; z-index: 1; }
+.folder-info { padding: 10px 12px; background: #fff; }
+.folder-name { font-size: 0.88rem; font-weight: 700; color: var(--dark); }
+.folder-count { font-size: 0.7rem; color: var(--red-mid); margin-top: 2px; }
+
+/* ── Modal Overlay ── */
+.overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(61,0,16,0.55); backdrop-filter: blur(4px);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+.modal-sheet {
+  width: 100%; max-width: 480px;
+  background: var(--cream);
+  border-radius: 28px 28px 0 0;
+  padding: 22px 20px 36px;
+  max-height: 92vh; overflow-y: auto;
+  transform: translateY(100%); transition: transform .3s cubic-bezier(.34,1.2,.64,1);
+  scrollbar-width: none;
+}
+.modal-sheet::-webkit-scrollbar { display: none; }
+.overlay.show .modal-sheet { transform: translateY(0); }
+.modal-drag { width: 40px; height: 4px; background: var(--pink); border-radius: 2px; margin: 0 auto 18px; }
+.modal-title {
+  font-family: 'Pacifico', cursive; color: var(--red-deep);
+  font-size: 1.4rem; margin-bottom: 18px; text-align: center;
+}
+.form-group { margin-bottom: 14px; }
+label { font-size: 0.8rem; font-weight: 700; color: var(--dark); display: block; margin-bottom: 5px; }
+input[type=text], input[type=datetime-local], textarea, select {
+  width: 100%; padding: 12px 14px; border-radius: 14px;
+  border: 2px solid var(--petal); background: #fff;
+  font-family: 'Quicksand', sans-serif; font-size: 0.9rem; color: var(--dark);
+  outline: none; transition: border-color .2s;
+  -webkit-appearance: none; appearance: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--red-light); }
+textarea { min-height: 90px; resize: vertical; }
+
+/* ── Color/BG Pickers ── */
+.color-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.color-swatch {
+  width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent;
+  cursor: pointer; transition: transform .15s, border-color .15s;
+  flex-shrink: 0;
+}
+.color-swatch.active { border-color: var(--dark); transform: scale(1.15); }
+.bg-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.bg-swatch {
+  width: 44px; height: 44px; border-radius: 10px; border: 3px solid transparent;
+  cursor: pointer; transition: transform .15s, border-color .15s;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.bg-swatch.active { border-color: var(--dark); transform: scale(1.12); }
+
+/* ── Btn Primary ── */
+.btn-primary {
+  width: 100%; padding: 15px; border-radius: 16px; border: none;
+  background: linear-gradient(135deg, var(--red-deep), var(--red-mid));
+  color: #fff; font-family: 'Pacifico', cursive; font-size: 1rem;
+  cursor: pointer; box-shadow: 0 4px 14px var(--shadow);
+  transition: transform .15s, box-shadow .15s; margin-top: 6px;
+}
+.btn-primary:active { transform: scale(0.97); box-shadow: 0 2px 8px var(--shadow); }
+
+/* ── Folder View ── */
+.folder-view-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+}
+.back-btn {
+  background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--red-deep);
+}
+.folder-view-title { font-family: 'Pacifico', cursive; color: var(--red-deep); font-size: 1.3rem; }
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center; padding: 40px 20px; color: var(--gold);
+}
+.empty-state div { font-size: 3rem; margin-bottom: 12px; }
+.empty-state p { font-size: 0.88rem; line-height: 1.6; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px);
+  background: var(--dark); color: #fff; padding: 10px 22px;
+  border-radius: 20px; font-size: 0.82rem; font-weight: 700;
+  z-index: 500; opacity: 0; transition: all .3s; pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── Photo upload preview ── */
+.img-preview {
+  width: 100%; height: 100px; object-fit: cover;
+  border-radius: 12px; margin-top: 8px; display: none;
+}
+.img-preview.show { display: block; }
+
+/* ── Responsive tweaks ── */
+@media (max-width: 360px) {
+  .header h1 { font-size: 1.7rem; }
+  .items-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+<div class="flower-deco">🌸</div>
+<div class="flower-deco">🌹</div>
+<div class="flower-deco">🌺</div>
+<div class="flower-deco">💐</div>
+<div class="flower-deco">🌷</div>
+<div class="flower-deco">🌸</div>
+<div class="flower-deco">🌹</div>
+<div class="flower-deco">🌺</div>
+<div class="flower-deco">🌷</div>
+<div class="flower-deco">💕</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="header">
+  <h1>Lembretes da <span>Mary</span> 🌹</h1>
+</div>
+
+<div class="main" id="mainContent">
+  <div class="tabs" id="tabsBar">
+    <button class="tab-btn active" onclick="switchTab('all')">✨ Tudo</button>
+    <button class="tab-btn" onclick="switchTab('notes')">📝 Notas</button>
+    <button class="tab-btn" onclick="switchTab('reminders')">⏰ Lembretes</button>
+    <button class="tab-btn" onclick="switchTab('folders')">📁 Pastas</button>
+  </div>
+  <div class="items-grid" id="itemsGrid"></div>
+</div>
+
+<!-- FAB -->
+<div class="fab-wrap">
+  <div class="fab-sub-wrap" id="fabSubs">
+    <button class="fab-sub" onclick="openModal('note')">
+      <span class="fab-sub-label">Nova Nota 📝</span>
+      <span class="fab-sub-btn">📝</span>
+    </button>
+    <button class="fab-sub" onclick="openModal('reminder')">
+      <span class="fab-sub-label">Novo Lembrete ⏰</span>
+      <span class="fab-sub-btn">⏰</span>
+    </button>
+    <button class="fab-sub" onclick="openModal('folder')">
+      <span class="fab-sub-label">Nova Pasta 📁</span>
+      <span class="fab-sub-btn">📁</span>
+    </button>
+  </div>
+  <button class="fab-main" id="fabMain" onclick="toggleFab()">＋</button>
+</div>
+
+<!-- Modal Note -->
+<div class="overlay" id="modalNote" onclick="closeModalOutside(event,'modalNote')">
+  <div class="modal-sheet">
+    <div class="modal-drag"></div>
+    <div class="modal-title">Nova Nota 🌸</div>
+    <div class="form-group">
+      <label>Título</label>
+      <input type="text" id="noteTitle" placeholder="Título fofo…">
+    </div>
+    <div class="form-group">
+      <label>Conteúdo</label>
+      <textarea id="noteContent" placeholder="Escreva aqui com amor 💕"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Cor do Card</label>
+      <div class="color-row" id="noteColorRow"></div>
+    </div>
+    <div class="form-group">
+      <label>Fundo / Estilo</label>
+      <div class="bg-row" id="noteBgRow"></div>
+    </div>
+    <div class="form-group">
+      <label>Pasta (opcional)</label>
+      <select id="noteFolderSel"><option value="">Sem pasta</option></select>
+    </div>
+    <button class="btn-primary" onclick="saveNote()">Salvar Notinha 🌹</button>
+  </div>
+</div>
+
+<!-- Modal Reminder -->
+<div class="overlay" id="modalReminder" onclick="closeModalOutside(event,'modalReminder')">
+  <div class="modal-sheet">
+    <div class="modal-drag"></div>
+    <div class="modal-title">Novo Lembrete ⏰</div>
+    <div class="form-group">
+      <label>Título</label>
+      <input type="text" id="remTitle" placeholder="Lembrar de…">
+    </div>
+    <div class="form-group">
+      <label>Descrição</label>
+      <textarea id="remContent" placeholder="Detalhes fofos…" style="min-height:65px"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Data e Hora</label>
+      <input type="datetime-local" id="remDatetime">
+    </div>
+    <div class="form-group">
+      <label>Cor do Card</label>
+      <div class="color-row" id="remColorRow"></div>
+    </div>
+    <div class="form-group">
+      <label>Fundo / Estilo</label>
+      <div class="bg-row" id="remBgRow"></div>
+    </div>
+    <div class="form-group">
+      <label>Pasta (opcional)</label>
+      <select id="remFolderSel"><option value="">Sem pasta</option></select>
+    </div>
+    <button class="btn-primary" onclick="saveReminder()">Salvar Lembrete 💌</button>
+  </div>
+</div>
+
+<!-- Modal Folder -->
+<div class="overlay" id="modalFolder" onclick="closeModalOutside(event,'modalFolder')">
+  <div class="modal-sheet">
+    <div class="modal-drag"></div>
+    <div class="modal-title">Nova Pasta 📁</div>
+    <div class="form-group">
+      <label>Nome da Pasta</label>
+      <input type="text" id="folderName" placeholder="Minhas aventuras…">
+    </div>
+    <div class="form-group">
+      <label>Emoji / Ícone</label>
+      <div class="color-row" id="folderEmojiRow" style="gap:10px"></div>
+    </div>
+    <div class="form-group">
+      <label>Foto de Capa (opcional)</label>
+      <input type="file" id="folderImg" accept="image/*" onchange="previewFolderImg()" style="display:none">
+      <button class="btn-primary" style="margin-top:0;font-size:0.85rem;padding:10px" onclick="document.getElementById('folderImg').click()">📷 Escolher Foto</button>
+      <img id="folderImgPreview" class="img-preview" alt="preview">
+    </div>
+    <button class="btn-primary" onclick="saveFolder()">Criar Pasta 🌹</button>
+  </div>
+</div>
+
+<!-- Modal Edit (shared for note/reminder) -->
+<div class="overlay" id="modalEdit" onclick="closeModalOutside(event,'modalEdit')">
+  <div class="modal-sheet" id="editSheet">
+    <div class="modal-drag"></div>
+    <div class="modal-title" id="editTitle">Editar</div>
+    <div id="editBody"></div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────
+const COLORS = [
+  {name:'Rosa',val:'#fff0f3',text:'#c0192c'},
+  {name:'Vermelho',val:'#ffe0e6',text:'#9b0017'},
+  {name:'Pêssego',val:'#fff3e8',text:'#c05c00'},
+  {name:'Lavanda',val:'#f3eeff',text:'#6b3fa0'},
+  {name:'Menta',val:'#e8fff3',text:'#1a7a44'},
+  {name:'Amarelo',val:'#fffde8',text:'#a07a00'},
+  {name:'Branco',val:'#ffffff',text:'#c0192c'},
+  {name:'Escuro',val:'#3d0010',text:'#ffb3c1'},
+];
+const BGS = [
+  {name:'Limpo',val:'none',emoji:'⬜'},
+  {name:'Flores',val:'flowers',emoji:'🌸'},
+  {name:'Corações',val:'hearts',emoji:'💕'},
+  {name:'Estrelas',val:'stars',emoji:'⭐'},
+  {name:'Borboletas',val:'butterflies',emoji:'🦋'},
+  {name:'Listras',val:'stripes',emoji:'〽️'},
+  {name:'Bolinhas',val:'dots',emoji:'⚪'},
+  {name:'Gradiente',val:'gradient',emoji:'🌈'},
+];
+const FOLDER_EMOJIS = ['📁','💗','🌹','🌸','✨','🦋','🌟','🎀','💌','🍓','🌺','📸'];
+
+function getBgStyle(bgVal, color) {
+  const c = color || '#fff0f3';
+  const patterns = {
+    none: `background:${c}`,
+    flowers: `background:${c} url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='5' y='28' font-size='22'%3E🌸%3C/text%3E%3C/svg%3E") repeat`,
+    hearts: `background:${c} url("data:image/svg+xml,%3Csvg width='30' height='30' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='4' y='22' font-size='16'%3E💕%3C/text%3E%3C/svg%3E") repeat`,
+    stars: `background:${c} url("data:image/svg+xml,%3Csvg width='30' height='30' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='5' y='22' font-size='16'%3E⭐%3C/text%3E%3C/svg%3E") repeat`,
+    butterflies: `background:${c} url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='4' y='28' font-size='22'%3E🦋%3C/text%3E%3C/svg%3E") repeat`,
+    stripes: `background: repeating-linear-gradient(45deg, ${c}, ${c} 8px, rgba(192,25,44,0.08) 8px, rgba(192,25,44,0.08) 16px)`,
+    dots: `background: radial-gradient(circle, rgba(192,25,44,0.12) 2px, transparent 2px) ${c}; background-size: 18px 18px`,
+    gradient: `background: linear-gradient(135deg, ${c}, #ffd6e0, ${c})`,
+  };
+  return patterns[bgVal] || `background:${c}`;
+}
+
+// ─── STORAGE ────────────────────────────────────────────────────────────
+function load(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+let notes     = load('mary_notes');
+let reminders = load('mary_reminders');
+let folders   = load('mary_folders');
+
+function saveAll() {
+  save('mary_notes', notes);
+  save('mary_reminders', reminders);
+  save('mary_folders', folders);
+}
+
+// ─── STATE ──────────────────────────────────────────────────────────────
+let currentTab = 'all';
+let currentFolder = null;
+let fabOpen = false;
+let selectedNoteColor = COLORS[0].val;
+let selectedNoteBg    = 'none';
+let selectedRemColor  = COLORS[0].val;
+let selectedRemBg     = 'none';
+let selectedFolderEmoji = '📁';
+let folderImgData = null;
+
+// ─── INIT ────────────────────────────────────────────────────────────────
+function init() {
+  buildColorRows();
+  buildFolderEmojiRow();
+  updateFolderSelects();
+  render();
+}
+
+function buildColorRows() {
+  ['noteColorRow','remColorRow'].forEach((id, idx) => {
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    COLORS.forEach(c => {
+      const s = document.createElement('div');
+      s.className = 'color-swatch' + (c.val === (idx===0?selectedNoteColor:selectedRemColor) ? ' active' : '');
+      s.style.background = c.val;
+      s.style.border = `3px solid ${c.text}`;
+      s.title = c.name;
+      s.onclick = () => {
+        if (idx===0) selectedNoteColor = c.val; else selectedRemColor = c.val;
+        [...el.querySelectorAll('.color-swatch')].forEach(x=>x.classList.remove('active'));
+        s.classList.add('active');
+      };
+      el.appendChild(s);
+    });
+  });
+  ['noteBgRow','remBgRow'].forEach((id, idx) => {
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    BGS.forEach(b => {
+      const s = document.createElement('div');
+      s.className = 'bg-swatch' + (b.val === (idx===0?selectedNoteBg:selectedRemBg) ? ' active' : '');
+      s.innerHTML = b.emoji;
+      s.title = b.name;
+      s.style.cssText = getBgStyle(b.val, '#ffd6e0');
+      s.onclick = () => {
+        if (idx===0) selectedNoteBg = b.val; else selectedRemBg = b.val;
+        [...el.querySelectorAll('.bg-swatch')].forEach(x=>x.classList.remove('active'));
+        s.classList.add('active');
+      };
+      el.appendChild(s);
+    });
+  });
+}
+
+function buildFolderEmojiRow() {
+  const el = document.getElementById('folderEmojiRow');
+  el.innerHTML = '';
+  FOLDER_EMOJIS.forEach(e => {
+    const s = document.createElement('div');
+    s.className = 'bg-swatch' + (e===selectedFolderEmoji?' active':'');
+    s.style.background = '#fff0f3'; s.innerHTML = e;
+    s.onclick = () => {
+      selectedFolderEmoji = e;
+      [...el.querySelectorAll('.bg-swatch')].forEach(x=>x.classList.remove('active'));
+      s.classList.add('active');
+    };
+    el.appendChild(s);
+  });
+}
+
+function updateFolderSelects() {
+  ['noteFolderSel','remFolderSel'].forEach(id => {
+    const el = document.getElementById(id);
+    const cur = el.value;
+    el.innerHTML = '<option value="">Sem pasta</option>';
+    folders.forEach(f => {
+      const o = document.createElement('option');
+      o.value = f.id; o.textContent = f.emoji + ' ' + f.name;
+      el.appendChild(o);
+    });
+    el.value = cur;
+  });
+}
+
+// ─── TABS ───────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab; currentFolder = null;
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['all','notes','reminders','folders'][i] === tab);
+  });
+  render();
+}
+
+// ─── RENDER ─────────────────────────────────────────────────────────────
+function render() {
+  const grid = document.getElementById('itemsGrid');
+  grid.innerHTML = '';
+
+  if (currentFolder !== null) {
+    renderFolderView(currentFolder);
+    return;
+  }
+
+  const mainContent = document.getElementById('mainContent');
+  if (!mainContent.querySelector('.folder-view-header')) {
+    document.getElementById('tabsBar').style.display = 'flex';
+  }
+
+  let items = [];
+
+  if (currentTab === 'folders') {
+    if (folders.length === 0) {
+      grid.innerHTML = emptyState('📁','Nenhuma pasta ainda! Crie uma para organizar tudo com carinho 🌸');
+      return;
+    }
+    grid.style.gridTemplateColumns = 'repeat(2,1fr)';
+    folders.forEach(f => {
+      grid.appendChild(folderCard(f));
+    });
+    return;
+  }
+
+  if (currentTab === 'all' || currentTab === 'notes') {
+    notes.filter(n=>!n.folder).forEach(n => items.push({...n, _type:'note'}));
+  }
+  if (currentTab === 'all' || currentTab === 'reminders') {
+    reminders.filter(r=>!r.folder).forEach(r => items.push({...r, _type:'reminder'}));
+  }
+
+  if (items.length === 0) {
+    grid.innerHTML = emptyState('🌸','Nada aqui ainda! Adicione sua primeira notinha ou lembrete 💕');
+    return;
+  }
+
+  // pinned first
+  items.sort((a,b) => (b.pinned||0)-(a.pinned||0) || b.createdAt - a.createdAt);
+  items.forEach(item => grid.appendChild(buildCard(item)));
+}
+
+function renderFolderView(fid) {
+  const f = folders.find(x=>x.id===fid);
+  if (!f) return;
+  const grid = document.getElementById('itemsGrid');
+  grid.innerHTML = '';
+  document.getElementById('tabsBar').style.display = 'none';
+
+  document.querySelectorAll('.folder-view-header').forEach(el => el.remove());
+
+  const hdr = document.createElement('div');
+  hdr.className = 'folder-view-header';
+  hdr.innerHTML = `
+    <button class="back-btn" onclick="exitFolder()">⬅</button>
+    <span class="folder-view-title">${f.emoji} ${f.name}</span>
+  `;
+  grid.before(hdr);
+
+  let items = [
+    ...notes.filter(n=>n.folder===fid).map(n=>({...n,_type:'note'})),
+    ...reminders.filter(r=>r.folder===fid).map(r=>({...r,_type:'reminder'})),
+  ].sort((a,b)=>(b.pinned||0)-(a.pinned||0)||b.createdAt-a.createdAt);
+
+  if (items.length===0) {
+    grid.innerHTML = emptyState('🌸','Essa pasta está vazia! Adicione itens com a pasta selecionada 💕');
+    return;
+  }
+  items.forEach(item => grid.appendChild(buildCard(item)));
+}
+
+function exitFolder() {
+  currentFolder = null;
+  document.querySelector('.folder-view-header')?.remove();
+  document.getElementById('tabsBar').style.display = 'flex';
+  render();
+}
+
+function emptyState(icon, text) {
+  return `<div class="empty-state" style="grid-column:1/-1"><div>${icon}</div><p>${text}</p></div>`;
+}
+
+function buildCard(item) {
+  const color = COLORS.find(c=>c.val===item.color) || COLORS[0];
+  const div = document.createElement('div');
+  div.className = 'card' + (item.pinned ? ' pinned' : '');
+  div.style.cssText = getBgStyle(item.bg||'none', item.color||COLORS[0].val);
+  div.style.color = color.text;
+
+  let extra = '';
+  if (item._type==='reminder' && item.datetime) {
+    const d = new Date(item.datetime);
+    const now = new Date();
+    const diff = d - now;
+    let emoji = '⏰'; let timeStr = formatDate(d);
+    if (diff < 0) emoji = '✅';
+    else if (diff < 3600000) emoji = '🔔';
+    extra = `<div class="card-reminder-time">${emoji} ${timeStr}</div>`;
+  }
+
+  div.innerHTML = `
+    ${item.pinned ? '<div class="pin-badge">📌</div>' : ''}
+    <div class="card-type-badge">${item._type==='note'?'📝 nota':'⏰ lembrete'}</div>
+    <div class="card-title">${esc(item.title||'Sem título')}</div>
+    <div class="card-content">${esc(item.content||'').replace(/\n/g,'<br>')}</div>
+    ${extra}
+    <div class="card-date">${formatDate(new Date(item.createdAt))}</div>
+    <div class="card-actions">
+      <button class="card-action-btn" style="border-color:${color.text};color:${color.text}"
+        onclick="togglePin('${item.id}','${item._type}')">
+        ${item.pinned?'📌 Desafixar':'📌 Fixar'}
+      </button>
+      <button class="card-action-btn" style="border-color:${color.text};color:${color.text}"
+        onclick="deleteItem('${item.id}','${item._type}')">
+        🗑 Apagar
+      </button>
+    </div>
+  `;
+  return div;
+}
+
+function folderCard(f) {
+  const count = notes.filter(n=>n.folder===f.id).length + reminders.filter(r=>r.folder===f.id).length;
+  const div = document.createElement('div');
+  div.className = 'folder-card';
+  div.innerHTML = `
+    <div class="folder-cover">
+      ${f.coverImg ? `<img src="${f.coverImg}" alt="capa">` : ''}
+      <span class="folder-cover-emoji">${f.emoji}</span>
+    </div>
+    <div class="folder-info">
+      <div class="folder-name">${esc(f.name)}</div>
+      <div class="folder-count">${count} item${count!==1?'s':''}</div>
+    </div>
+  `;
+  div.onclick = () => openFolder(f.id);
+  return div;
+}
+
+function openFolder(fid) {
+  currentFolder = fid;
+  document.getElementById('tabsBar').style.display = 'none';
+  const grid = document.getElementById('itemsGrid');
+  grid.innerHTML = '';
+  renderFolderView(fid);
+}
+
+// ─── ACTIONS ────────────────────────────────────────────────────────────
+function togglePin(id, type) {
+  const arr = type==='note' ? notes : reminders;
+  const item = arr.find(x=>x.id===id);
+  if (item) { item.pinned = !item.pinned; saveAll(); render(); }
+}
+function deleteItem(id, type) {
+  if (type==='note') notes = notes.filter(x=>x.id!==id);
+  else reminders = reminders.filter(x=>x.id!==id);
+  saveAll(); render(); toast('Apagado! 🌸');
+}
+
+// ─── MODALS ─────────────────────────────────────────────────────────────
+function openModal(type) {
+  closeFab();
+  buildColorRows();
+  updateFolderSelects();
+  if (type==='folder') buildFolderEmojiRow();
+  document.getElementById('modal'+cap(type)).classList.add('show');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+function closeModalOutside(e, id) {
+  if (e.target.id===id) closeModal(id);
+}
+function cap(s) { return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function toggleFab() {
+  fabOpen = !fabOpen;
+  document.getElementById('fabSubs').classList.toggle('open', fabOpen);
+  document.getElementById('fabMain').textContent = fabOpen ? '✕' : '＋';
+}
+function closeFab() {
+  fabOpen = false;
+  document.getElementById('fabSubs').classList.remove('open');
+  document.getElementById('fabMain').textContent = '＋';
+}
+
+// ─── SAVE ────────────────────────────────────────────────────────────────
+function saveNote() {
+  const title   = document.getElementById('noteTitle').value.trim();
+  const content = document.getElementById('noteContent').value.trim();
+  const folder  = document.getElementById('noteFolderSel').value || null;
+  if (!title && !content) { toast('Escreva algo primeiro! 🌸'); return; }
+  notes.unshift({
+    id: uid(), title, content, color: selectedNoteColor,
+    bg: selectedNoteBg, folder, pinned: false, createdAt: Date.now()
+  });
+  saveAll(); closeModal('modalNote'); clearNoteForm();
+  render(); toast('Nota salva com amor! 💕');
+}
+
+function saveReminder() {
+  const title    = document.getElementById('remTitle').value.trim();
+  const content  = document.getElementById('remContent').value.trim();
+  const datetime = document.getElementById('remDatetime').value;
+  const folder   = document.getElementById('remFolderSel').value || null;
+  if (!title) { toast('Coloca um título! ⏰'); return; }
+  reminders.unshift({
+    id: uid(), title, content, datetime, color: selectedRemColor,
+    bg: selectedRemBg, folder, pinned: false, createdAt: Date.now()
+  });
+  saveAll(); closeModal('modalReminder'); clearRemForm();
+  render(); toast('Lembrete criado! 🌹');
+}
+
+function saveFolder() {
+  const name = document.getElementById('folderName').value.trim();
+  if (!name) { toast('Nome da pasta primeiro! 📁'); return; }
+  folders.push({
+    id: uid(), name, emoji: selectedFolderEmoji,
+    coverImg: folderImgData || null, createdAt: Date.now()
+  });
+  saveAll(); closeModal('modalFolder'); clearFolderForm();
+  updateFolderSelects(); render(); toast('Pasta criada! 📁');
+}
+
+function previewFolderImg() {
+  const file = document.getElementById('folderImg').files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    folderImgData = e.target.result;
+    const prev = document.getElementById('folderImgPreview');
+    prev.src = folderImgData; prev.classList.add('show');
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearNoteForm() {
+  document.getElementById('noteTitle').value = '';
+  document.getElementById('noteContent').value = '';
+  selectedNoteColor = COLORS[0].val; selectedNoteBg = 'none';
+}
+function clearRemForm() {
+  document.getElementById('remTitle').value = '';
+  document.getElementById('remContent').value = '';
+  document.getElementById('remDatetime').value = '';
+  selectedRemColor = COLORS[0].val; selectedRemBg = 'none';
+}
+function clearFolderForm() {
+  document.getElementById('folderName').value = '';
+  document.getElementById('folderImg').value = '';
+  document.getElementById('folderImgPreview').classList.remove('show');
+  folderImgData = null; selectedFolderEmoji = '📁';
+}
+
+// ─── UTILS ───────────────────────────────────────────────────────────────
+function uid() { return Math.random().toString(36).slice(2,10); }
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function formatDate(d) {
+  if (isNaN(d)) return '';
+  return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+// ─── REMINDERS CHECK ─────────────────────────────────────────────────────
+function checkReminders() {
+  const now = new Date();
+  reminders.forEach(r => {
+    if (!r.datetime || r._notified) return;
+    const d = new Date(r.datetime);
+    if (d <= now && d > new Date(now-60000)) {
+      r._notified = true; saveAll();
+      toast('⏰ ' + (r.title||'Lembrete!'));
+      if (Notification.permission === 'granted') {
+        new Notification('💕 ' + (r.title||'Lembrete!'), {body: r.content||'', icon: ''});
+      }
+    }
+  });
+}
+if (Notification && Notification.permission === 'default') {
+  Notification.requestPermission();
+}
+setInterval(checkReminders, 30000);
+
+init();
+</script>
+</body>
+</html>
